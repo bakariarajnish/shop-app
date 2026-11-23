@@ -43,11 +43,13 @@ exports.getProduct = (req, res, next) => {
 
 //Shopping Cart controller - get cart data
 exports.cart = (req, res, next) => {
-  res.render("shop/cart", {
-    products: [],
-    pageTitle: "Cart",
-    activeLink: "/cart",
-  });
+  Cart.getProductsFromCart((products) => {
+    res.render("shop/cart", {
+      products: products,
+      pageTitle: "Cart",
+      activeLink: "/cart",
+    }); 
+  })
 };
 
 //shopping  Cart - post data to cart
@@ -57,7 +59,13 @@ exports.postCart= (req, res, next) => {
     Cart.addProductToCart(productId, product.price);
     res.redirect('/cart');
   })
-  
+}
+
+exports.deleteCartProduct = (req, res, next) => {
+  const productId = req.body.productId;
+  Cart.deleteProductFromCart(productId, () => {
+     res.redirect('/cart');
+  })
 }
 
 //Shopping Orders controller

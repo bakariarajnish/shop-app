@@ -29,13 +29,13 @@ const writeContentToFile = (cartData, productData, cbFun) => {
     if(error) {
       console.log(error);
     } else if(cbFun) {
-      Cart.deleteProductFromCart(cartData.pId, cartData.price);
+      Cart.deleteCartProduct(cartData.pId, cartData.price);
       cbFun();
     }
   });
 }
 
-module.exports = class Product {
+class Product {
   constructor(id, title, imageUrl, price, description) {
     this.id = id;
     this.productName = title;
@@ -82,5 +82,6 @@ module.exports = class Product {
         
     })
   }
-
 };
+
+module.exports = Product;

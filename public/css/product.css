@@ -55,3 +55,6 @@ button {
 button:hover {
   background-color: #22b1a0;
 }
+.quantity {
+  text-align: center;
+}
