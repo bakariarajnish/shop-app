@@ -3,39 +3,42 @@ const Cart = require("../models/cart");
 
 //This controller function is to get all products
 exports.getAllProducts = (req, res, next) => {
-  //res.send("<h1>Hello from ExpressJS now</h1>");
-  //res.sendFile(path.join(__dirname, "../", "views", "shop.html"));
-  Product.fetchAllProducts((products) => {
+  Product.fetchAllProducts().then(([products, rowsFields]) => {
     res.render("shop/product-list", {
       products: products,
       hasProducts: products.length > 0,
       pageTitle: "Shop",
       activeLink: "/products",
     });
+
+  }).catch(error => {
+    console.log(error);
   });
 };
 
 //This is to get few products which will show on home page
 exports.getProducts = (req, res, next) => {
-  Product.fetchAllProducts((products) => {
+  Product.fetchAllProducts().then(([products, rowsFields]) => {
     res.render("shop/index", {
       products: products,
       hasProducts: products.length > 0,
       pageTitle: "Shop Home",
       activeLink: "/home",
     });
-  });
+  }).catch(error => console.log(error));
 };
 
 //This controller is for handing product details page
 exports.getProduct = (req, res, next) => {
   const productId = req.params.productId;
-  Product.getproductById(productId, (product) => {
+  Product.getproductById(productId).then(([product]) => {
     res.render('shop/product-detail', {
-      product: product,
+      product: product[0],
       pageTitle: product.productName,
       activeLink: "/products"
     });
+  }).catch(error => {
+    console.log(error);
   })
   
   

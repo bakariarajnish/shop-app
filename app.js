@@ -9,7 +9,7 @@ const shopRoutes = require("./routes/shop");
 const pageNotFoundController = require("./controllers/pageNotFound");
 
 const app = express();
-
+const db = require("./util/database");
 const rootDir = require("./util/path");
 
 app.use(bodyParser.urlencoded({ extended: false }));
@@ -24,8 +24,6 @@ app.use(express.static(path.join(rootDir, "public")));
 //   }),
 // );
 app.set("view engine", "ejs");
-//app.set("view engine", "hbs");
-//app.set("view engine", "pug");
 app.set("views", "views");
 
 app.use("/admin", adminRoutes);

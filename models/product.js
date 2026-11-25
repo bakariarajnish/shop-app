@@ -1,39 +1,5 @@
-const path = require("path");
-const fs = require("fs");
 const Cart = require("./cart");
-
-const getFilePath = () => {
-  const filePath = path.join(
-    path.dirname(process.mainModule.filename),
-    "data",
-    "products.json",
-  );
-
-  return filePath;
-};
-
-const readContentFromFile = (cbFun) => {
-  const filePath = getFilePath();
-  fs.readFile(filePath, (error, fileContent) => {
-    if (error) {
-      cbFun([]);
-    }
-    cbFun(JSON.parse(fileContent));
-  });
-};
-
-//Function to write data to database
-const writeContentToFile = (cartData, productData, cbFun) => {
-  const path = getFilePath();
-  fs.writeFile(path, JSON.stringify(productData), (error) => {
-    if(error) {
-      console.log(error);
-    } else if(cbFun) {
-      Cart.deleteCartProduct(cartData.pId, cartData.price);
-      cbFun();
-    }
-  });
-}
+const db = require("../util/database");
 
 class Product {
   constructor(id, title, imageUrl, price, description) {
@@ -46,41 +12,19 @@ class Product {
 
   //Save method will save new product and also the updated product
   saveProduct() {
-    readContentFromFile((products) => {
-      const existingProducts = [...products];
-      if(this.id) {
-        const productIndex = existingProducts.findIndex(product => product.id === this.id);
-        existingProducts[productIndex] = this;
-      } else {
-        this.id = Math.random().toString();
-        existingProducts.push(this);
-      }
-      writeContentToFile(null, existingProducts, null)
-    });
+    return db.execute("INSERT INTO products(productName, price, description, imageUrl) VALUES (?, ?, ?, ?)", [this.productName, this.price, this.description, this.imageUrl]);
   }
 
-  static fetchAllProducts(cbFun) {
-    readContentFromFile(cbFun);
+  static fetchAllProducts() {
+    return db.execute("SELECT * from products");
   }
 
-  static getproductById(productId, cb) {
-    readContentFromFile((products) => {
-        const product = products.find(product => product.id === productId);
-        cb(product);
-    })
+  static getproductById(productId) {
+    return db.execute("SELECT * from products where id="+ productId);
   }
 
-  static deleteProduct(pId, cb) {
-    readContentFromFile((products) => {
-        const exisitngProducts = [...products];
-        const productIndex = exisitngProducts.findIndex(product => product.id === pId);
-        if(productIndex > -1) {
-          const cartData = {pId, price: exisitngProducts[productIndex].price};
-          exisitngProducts.splice(productIndex, 1);
-          writeContentToFile(cartData, exisitngProducts, cb)
-        }
-        
-    })
+  static deleteProduct(pId) {
+    
   }
 };
 
