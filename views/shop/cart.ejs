@@ -5,8 +5,8 @@
     <%- include("../includes/navigation.ejs")%>
     <main>
         <h2>Your Cart</h2>
-        <% if(products.products.length > 0) { %>
-            <% for(let product of products.products) {%>
+        <% if(products.length > 0) { %>
+            <% for(let product of products) {%>
             <article class="card product-item">
             <header class="card__header">
                 <h1 class="product__title"><%=product.productName%></h1>
@@ -20,7 +20,7 @@
                 height="200"
                 />
             </div>
-            <h5 class="quantity">Quantity: <%=product.qty%></h5>
+            <h5 class="quantity">Quantity: <%=product.cartItem.quantity%></h5>
             <div class="card__actions">
                 <form action="/delete-cart-item" method="post">
                     <input type="hidden" name="productId" value="<%=product.id%>"/>
