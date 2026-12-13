@@ -9,21 +9,21 @@
             <% for(let product of products) {%>
             <article class="card product-item">
             <header class="card__header">
-                <h1 class="product__title"><%=product.productName%></h1>
+                <h1 class="product__title"><%=product.productId.productName%></h1>
             </header>
 
             <div class="card__image">
                 <img
-                src="<%=product.imageUrl%>"
+                src="<%=product.productId.imageUrl%>"
                 alt="my image"
                 width="200"
                 height="200"
                 />
             </div>
-            <h5 class="quantity">Quantity: <%=product.cartItem.quantity%></h5>
+            <h5 class="quantity">Quantity: <%=product.quantity%></h5>
             <div class="card__actions">
                 <form action="/delete-cart-item" method="post">
-                    <input type="hidden" name="productId" value="<%=product.id%>"/>
+                    <input type="hidden" name="productId" value="<%=product.productId._id%>"/>
                     <button class="btn" type="submit">Delete</button>
                 </form>
             </div>
@@ -31,7 +31,10 @@
             </article>
         <% }%>
         <h3>Total Price: <%= products.totalPrice%></h3>
-        <a class="btn">Go To Checkout</a>
+        <form action="/create-order" method="POST">
+            <button type="submit" class="btn">Go To Checkout</a>
+        </form>
+        
          <% } else { %>
             <h5>Sorry, no product in your cart.</h5>
          <% } %>   

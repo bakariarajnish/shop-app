@@ -4,6 +4,23 @@
     <%- include("../includes/navigation.ejs")%>
     <main>
         <h2>Your Orders</h2>
+        <% if(orders.length < 1) { %>
         <p>You have not placed any order with us yet.</p>
+        <% } else {%>
+            <ul>
+            <% orders.forEach(order => {%>
+              <li>
+                <h5>#<%=order._id%></h5>
+                    <ul>
+                        <% order.products.forEach(product => {%>
+                            <li><%= product.product.productName%> (<%= product.quantity%>)</li>
+                        <%})%>
+                    </ul>
+            
+                </li>
+                
+            <%})%>
+            </ul>
+        <% } %>
     </main>
     <%- include("../includes/footer.ejs")%>
