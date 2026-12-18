@@ -30,8 +30,10 @@ form {
 
 .main-header__nav {
   height: 100%;
-  display: none;
+  width: 100%;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
 }
 
 .main-header__item-list {
@@ -191,6 +193,13 @@ form {
 .btn:active {
   background-color: #00695c;
   color: white;
+}
+
+.form-outer {
+  width: 20rem;
+  max-width: 90%;
+  margin: auto;
+  display: block;
 }
 
 @media (min-width: 768px) {

@@ -4,16 +4,36 @@ const express = require("express");
 const bodyParser = require("body-parser");
 
 const User = require("./models/user");
+const session = require("express-session");
+const mongoDBStore = require("connect-mongodb-session")(session);
+const MONGODB_URI = "";
 
 const adminRoutes = require("./routes/admin");
 const shopRoutes = require("./routes/shop");
+const authRoutes = require("./routes/auth");
 const pageNotFoundController = require("./controllers/pageNotFound");
 
 const app = express();
 const rootDir = require("./util/path");
+const store = mongoDBStore({
+  uri: MONGODB_URI,
+  collection: "sessions",
+});
+
+app.use(
+  session({
+    secret: "My Secret",
+    resave: false,
+    saveUninitialized: false,
+    store: store,
+  }),
+);
 
 app.use((req, res, next) => {
-  User.findById("6b1b13e79f11ce2c11e9006b")
+  if (!req.session.user) {
+    return next();
+  }
+  User.findById(req.session.user._id)
     .then((user) => {
       req.user = user;
       next();
@@ -29,13 +49,12 @@ app.set("views", "views");
 
 app.use("/admin", adminRoutes);
 app.use(shopRoutes);
+app.use(authRoutes);
 
 app.use(pageNotFoundController.pageNotFound);
 
 mongoose
-  .connect(
-    "mongodb+srv://rajnishbakariadocs_db_user:@cluster0.jszhr4x.mongodb.net/shop_app",
-  )
+  .connect(MONGODB_URI)
   .then(() => {
     User.findOne().then((user) => {
       if (!user) {

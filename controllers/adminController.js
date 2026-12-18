@@ -6,6 +6,7 @@ exports.getAddProduct = (req, res, next) => {
     pageTitle: "Add Products",
     activeLink: "/add-product",
     editing: false,
+    isAuthenticated: req.session.isLoggedIn,
   });
 };
 
@@ -19,7 +20,6 @@ exports.getEditProduct = (req, res, next) => {
 
   Product.findById(productId)
     .then((product) => {
-      console.log("P", product);
       if (!product) {
         return res.redirect("/");
       }
@@ -28,6 +28,7 @@ exports.getEditProduct = (req, res, next) => {
         activeLink: "",
         editing: isEditing,
         product: product,
+        isAuthenticated: req.session.isLoggedIn,
       });
     })
     .catch((error) => console.log(error));
@@ -66,7 +67,8 @@ exports.postAddProduct = (req, res, next) => {
     price: price,
     description: description,
     imageUrl: imageUrl,
-    userId: req.user,
+    userId: req.session.user,
+    isAuthenticated: req.session.isLoggedIn,
   });
   product
     .save()
@@ -91,6 +93,7 @@ exports.adminProductList = (req, res, next) => {
         hasProducts: products.length > 0,
         pageTitle: "Admin Product List",
         activeLink: "/admin/product-list",
+        isAuthenticated: req.session.isLoggedIn,
       });
     })
     .catch((error) => console.log(error));

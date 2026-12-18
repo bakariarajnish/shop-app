@@ -1,26 +1,11 @@
 .centered {
   text-align: center;
 }
-.product-form {
-  width: 20rem;
-  max-width: 90%;
-  margin: auto;
-  display: block;
-}
-
-.form-control {
-  margin-bottom: 1rem;
-}
 
 .product-form label {
   width: 100%;
   display: inline-block;
   vertical-align: top;
-}
-
-.form-control input,
-.form-control textarea {
-  width: 100%;
 }
 
 .product-item {
@@ -45,16 +30,6 @@
   text-align: center;
 }
 
-button {
-  border: 1px solid #fff;
-  background-color: #00695c;
-  padding: 0.5rem;
-  color: white;
-  cursor: pointer;
-}
-button:hover {
-  background-color: #22b1a0;
-}
 .quantity {
   text-align: center;
 }

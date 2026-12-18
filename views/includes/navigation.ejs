@@ -13,30 +13,52 @@
           >Products</a
         >
       </li>
+       <% if(isAuthenticated) { %>
+        <li class="main-header__item">
+          <a href="/cart" class="<%= activeLink === '/cart'? 'active': ''%>"
+            >Cart</a
+          >
+        </li>
+        <li class="main-header__item">
+          <a href="/orders" class="<%= activeLink === '/orders'? 'active': ''%>"
+            >Orders</a
+          >
+        </li>
+          <li class="main-header__item">
+            <a
+              href="/admin/add-product"
+              class="<%= activeLink === '/add-product'? 'active': ''%>"
+              >Add Product</a
+            >
+          </li>
+          <li class="main-header__item">
+            <a
+              href="/admin/product-list"
+              class="<%= activeLink === '/admin/product-list'? 'active': ''%>"
+              >Admin Products</a
+            >
+          </li>
+      <% } %>
+    </ul>
+    <ul class="main-header__item-list">
+       <% if(!isAuthenticated) { %>
       <li class="main-header__item">
-        <a href="/cart" class="<%= activeLink === '/cart'? 'active': ''%>"
-          >Cart</a
+        <a href="/login" class="<%= activeLink === '/login'? 'active': ''%>"
+          >Login</a
         >
       </li>
       <li class="main-header__item">
-        <a href="/orders" class="<%= activeLink === '/orders'? 'active': ''%>"
-          >Orders</a
+        <a href="/signup" class="<%= activeLink === '/signup'? 'active': ''%>"
+          >Register</a
         >
       </li>
-      <li class="main-header__item">
-        <a
-          href="/admin/add-product"
-          class="<%= activeLink === '/add-product'? 'active': ''%>"
-          >Add Product</a
-        >
-      </li>
-      <li class="main-header__item">
-        <a
-          href="/admin/product-list"
-          class="<%= activeLink === '/admin/product-list'? 'active': ''%>"
-          >Admin Products</a
-        >
-      </li>
+      <% } else { %>
+        <li class="main-header__item">
+            <form action="/logout" method="post">
+              <button type="submit">Logout</button>
+            </form>
+        </li>
+      <% } %>
     </ul>
   </nav>
 </header>
@@ -51,29 +73,51 @@
         >Products</a
       >
     </li>
-    <li class="mobile-nav__item">
-      <a href="/cart" class="<%= activeLink === '/cart'? 'active': ''%>"
-        >Cart</a
-      >
-    </li>
-    <li class="mobile-nav__item">
-      <a href="/orders" class="<%= activeLink === '/orders'? 'active': ''%>"
-        >Orders</a
-      >
-    </li>
-    <li class="mobile-nav__item">
-      <a
-        href="/admin/add-product"
-        class="<%= activeLink === '/add-product'? 'active': ''%>"
-        >Add Product</a
-      >
-    </li>
-    <li class="mobile-nav__item">
-      <a
-        href="/admin/product-list"
-        class="<%= activeLink === '/admin/product-list'? 'active': ''%>"
-        >Admin Products</a
-      >
-    </li>
+     <% if(isAuthenticated) { %>
+      <li class="mobile-nav__item">
+        <a href="/cart" class="<%= activeLink === '/cart'? 'active': ''%>"
+          >Cart</a
+        >
+      </li>
+      <li class="mobile-nav__item">
+        <a href="/orders" class="<%= activeLink === '/orders'? 'active': ''%>"
+          >Orders</a
+        >
+      </li>
+      <li class="mobile-nav__item">
+        <a
+          href="/admin/add-product"
+          class="<%= activeLink === '/add-product'? 'active': ''%>"
+          >Add Product</a
+        >
+      </li>
+      <li class="mobile-nav__item">
+        <a
+          href="/admin/product-list"
+          class="<%= activeLink === '/admin/product-list'? 'active': ''%>"
+          >Admin Products</a
+        >
+      </li>
+    <% } %>
   </ul>
+  <ul class="mobile-nav__item-list">
+       <% if(!isAuthenticated) { %>
+      <li  class="mobile-nav__item">
+        <a href="/login" class="<%= activeLink === '/login'? 'active': ''%>"
+          >Login</a
+        >
+      </li>
+      <li  class="mobile-nav__item">
+        <a href="/signup" class="<%= activeLink === '/signup'? 'active': ''%>"
+          >Register</a
+        >
+      </li>
+      <% } else { %>
+        <li  class="mobile-nav__item">
+            <form action="/logout" method="post">
+              <button type="submit">Logout</button>
+            </form>
+        </li>
+      <% } %>
+    </ul>
 </nav>
