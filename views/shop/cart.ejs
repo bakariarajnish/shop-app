@@ -23,6 +23,7 @@
             <h5 class="quantity">Quantity: <%=product.quantity%></h5>
             <div class="card__actions">
                 <form action="/delete-cart-item" method="post">
+                     <input type="hidden" name="_csrf" value="<%=csrfToken%>"/>
                     <input type="hidden" name="productId" value="<%=product.productId._id%>"/>
                     <button class="btn" type="submit">Delete</button>
                 </form>
@@ -32,6 +33,7 @@
         <% }%>
         <h3>Total Price: <%= products.totalPrice%></h3>
         <form action="/create-order" method="POST">
+             <input type="hidden" name="_csrf" value="<%=csrfToken%>"/>
             <button type="submit" class="btn">Go To Checkout</a>
         </form>
         

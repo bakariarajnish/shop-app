@@ -5,6 +5,13 @@
   <body>
     <%- include('../includes/navigation.ejs')%>
     <main>
+      <% if(errorMessage && errorMessage.length > 0) {%>
+        <div class="user-message user-message--error">     
+          <% errorMessage.forEach(message => {%>
+            <p><%=message %></p>
+          <% }) %>
+          </div>
+        <% } %>
       <form class="form-outer" action="/login" method="post">
         <div class="form-control">
           <label for="email">Email</label>
@@ -14,7 +21,11 @@
           <label for="password">Password</label>
           <input type="password" name="password" id="password" />
         </div>
+        <input type="hidden" name="_csrf" value="<%=csrfToken%>" />
         <button type="submit">Login</button>
       </form>
+      <div class="centered">
+        <a href="/reset" class="reset-link">Forgot Password?</a>
+      </div>
     </main>
   <%- include('../includes/footer.ejs')%>

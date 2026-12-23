@@ -17,3 +17,9 @@ button {
 button:hover {
   background-color: #22b1a0;
 }
+.reset-link {
+  color: #00695c;
+}
+.reset-link:hover {
+  text-decoration: none;
+}

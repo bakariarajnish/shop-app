@@ -126,7 +126,7 @@ exports.createOrder = (req, res, next) => {
       });
       const order = new Order({
         user: {
-          userName: req.user.userName,
+          email: req.user.email,
           userId: req.user,
         },
         products: productData,
