@@ -42,15 +42,17 @@ exports.postEditProduct = (req, res, next) => {
   const updatedProductDescription = req.body.description;
   Product.findById(productId)
     .then((product) => {
-      console.log(product);
+      if (product.userId.toString() !== req.session.user._id.toString()) {
+        console.log("SOME");
+        return res.redirect("/");
+      }
       product.productName = updatedProductName;
       product.price = updatedProductPrice;
       product.description = updatedProductDescription;
       product.imageUrl = updatedProductImageUrl;
-      return product.save();
-    })
-    .then((result) => {
-      res.redirect("/admin/product-list");
+      return product.save().then((result) => {
+        res.redirect("/admin/product-list");
+      });
     })
     .catch((error) => {
       console.log(error);
@@ -83,11 +85,8 @@ exports.postAddProduct = (req, res, next) => {
 
 //Admin Product list controller
 exports.adminProductList = (req, res, next) => {
-  Product.find()
-    //.select("productName price")
-    //.populate("userId", "userName email")
+  Product.find({ userId: req.session.user._id })
     .then((products) => {
-      console.log(products);
       res.render("admin/product-list", {
         products: products,
         hasProducts: products.length > 0,
@@ -102,7 +101,8 @@ exports.adminProductList = (req, res, next) => {
 //Delete Product
 exports.deleteProduct = (req, res, next) => {
   const productId = req.body.productId;
-  Product.findByIdAndDelete(productId)
+  //Product.findByIdAndDelete(productId)
+  Product.deleteOne({ _id: productId, userId: req.session.user._id })
     .then((result) => {
       console.log(result);
       res.redirect("/admin/product-list");

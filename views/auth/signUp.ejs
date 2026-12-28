@@ -7,12 +7,12 @@
     <main>
         <% if(errorMessage && errorMessage.length > 0) {%>
         <div class="user-message user-message--error">     
-          <% errorMessage.forEach(message => {%>
-            <p><%=message %></p>
+          <% errorMessage.forEach(error => {%>
+            <p><%=error.msg ? error.msg: error %></p>
           <% }) %>
           </div>
         <% } %>
-      <form class="form-outer" action="/signup" method="post">
+      <form class="form-outer" action="/signup" method="post" novalidate>
         <div class="form-control">
           <label for="email">Email</label>
           <input type="email" name="email" id="email"/>
