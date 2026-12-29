@@ -15,15 +15,31 @@
       <form class="form-outer" action="/signup" method="post" novalidate>
         <div class="form-control">
           <label for="email">Email</label>
-          <input type="email" name="email" id="email"/>
+          <input 
+            type="email" 
+            name="email" 
+            id="email" 
+            value="<%=enteredData.email%>" 
+            class="<%=validationErrors.find(error => error.path === 'email') ? 'invalid': ''%>"/>
         </div>
         <div class="form-control">
           <label for="password">Password</label>
-          <input type="password" name="password" id="password" />
+          <input 
+            type="password" 
+            name="password" 
+            id="password" 
+            value="<%=enteredData.password%>"
+            class="<%=validationErrors.find(e => e.path === 'password') ? 'invalid' : ''%>"
+            />
         </div>
         <div class="form-control">
           <label for="c-password">Confirm Password</label>
-          <input type="password" name="confirmPassword" id="c-password" />
+          <input 
+            type="password" 
+            name="confirmPassword" 
+            id="c-password" 
+            value="<%=enteredData.confirmPassword%>"
+            class="<%=validationErrors.find(e => e.path === 'password') ? 'invalid' : ''%>"/>
         </div>
         <input type="hidden" name="_csrf" value="<%=csrfToken%>" />
         <button type="submit">SignUp</button>

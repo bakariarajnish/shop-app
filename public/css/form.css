@@ -7,6 +7,10 @@
   width: 100%;
 }
 
+.form-control input.invalid {
+  border: 1px solid red;
+}
+
 button {
   border: 1px solid #fff;
   background-color: #00695c;

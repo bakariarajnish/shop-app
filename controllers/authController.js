@@ -19,6 +19,11 @@ exports.getLogin = (req, res, next) => {
   res.render("auth/login", {
     pageTitle: "Login",
     activeLink: "/login",
+    enteredData: {
+      email: "",
+      password: "",
+    },
+    validationErrors: [],
   });
 };
 
@@ -26,13 +31,34 @@ exports.postLogin = (req, res, next) => {
   //res.setHeader("Set-Cookie", "loggedIn=true");
   const email = req.body.email;
   const password = req.body.password;
-
+  const result = validationResult(req);
+  if (!result.isEmpty()) {
+    return res.status(422).render("auth/login", {
+      pageTitle: "Login",
+      activeLink: "/login",
+      errorMessage: result.array(),
+      enteredData: {
+        email: email,
+        password: password,
+      },
+      validationErrors: result.array(),
+    });
+  }
   User.findOne({ email: email })
     .then((user) => {
       if (!user) {
-        console.log("Error");
-        req.flash("error", "Invalid email or password.");
-        return res.redirect("/login");
+        //console.log("Error 2");
+        //req.flash("error", "Invalid email or password.");
+        return res.status(422).render("auth/login", {
+          pageTitle: "Login",
+          activeLink: "/login",
+          errorMessage: ["Invalid email or password."],
+          enteredData: {
+            email: email,
+            password: password,
+          },
+          validationErrors: [],
+        });
       }
       bcrypt
         .compare(password, user.password)
@@ -79,6 +105,12 @@ exports.getSignup = (req, res, next) => {
   res.render("auth/signUp", {
     pageTitle: "SignUp",
     activeLink: "/signup",
+    enteredData: {
+      email: "",
+      password: "",
+      confirmPassword: "",
+    },
+    validationErrors: [],
   });
 };
 
@@ -194,10 +226,17 @@ exports.postSignup = async (req, res, next) => {
   try {
     const result = validationResult(req);
     if (!result.isEmpty()) {
+      console.log(result.array());
       return res.status(422).render("auth/signUp", {
         pageTitle: "SignUp",
         activeLink: "/signup",
         errorMessage: result.array(),
+        enteredData: {
+          email: req.body.email,
+          password: req.body.password,
+          confirmPassword: req.body.confirmPassword,
+        },
+        validationErrors: result.array(),
       });
     }
     const { email, password } = req.body;
@@ -221,7 +260,6 @@ exports.postSignup = async (req, res, next) => {
         });
       })
       .then((result) => {
-        console.log("RESULT", result);
         res.redirect("/login");
       });
   } catch (error) {

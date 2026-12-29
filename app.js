@@ -4,12 +4,11 @@ const express = require("express");
 const bodyParser = require("body-parser");
 const csrf = require("csrf");
 const flash = require("connect-flash");
+require("dotenv").config();
 
 const User = require("./models/user");
 const session = require("express-session");
 const mongoDBStore = require("connect-mongodb-session")(session);
-const MONGODB_URI =
-  "mongodb+srv://rajnishbakariadocs_db_user:DGQGiR5zxcq7hMw4@cluster0.jszhr4x.mongodb.net/shop_app";
 
 const adminRoutes = require("./routes/admin");
 const shopRoutes = require("./routes/shop");
@@ -19,13 +18,13 @@ const pageNotFoundController = require("./controllers/pageNotFound");
 const app = express();
 const rootDir = require("./util/path");
 const store = mongoDBStore({
-  uri: MONGODB_URI,
+  uri: process.env.MONGODB_URI,
   collection: "sessions",
 });
 
 app.use(
   session({
-    secret: "My Secret",
+    secret: process.env.MY_SECRET,
     resave: false,
     saveUninitialized: false,
     store: store,
@@ -72,7 +71,7 @@ app.use(authRoutes);
 app.use(pageNotFoundController.pageNotFound);
 
 mongoose
-  .connect(MONGODB_URI)
+  .connect(process.env.MONGODB_URI)
   .then(() => {
     app.listen(3000);
   })

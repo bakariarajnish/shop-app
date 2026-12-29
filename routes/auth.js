@@ -8,7 +8,20 @@ const csrfTokenAuth = require("../middleware/csrf");
 const router = express.Router();
 
 router.get("/login", authController.getLogin);
-router.post("/login", csrfTokenAuth, authController.postLogin);
+router.post(
+  "/login",
+  csrfTokenAuth,
+  [
+    body("email").isEmail().withMessage("Please enter valid email address."),
+    body(
+      "password",
+      "Password should be min 6 characters long and alphanumeric value is allowed.",
+    )
+      .isLength({ min: 6 })
+      .isAlphanumeric(),
+  ],
+  authController.postLogin,
+);
 router.get("/signup", authController.getSignup);
 router.post(
   "/signup",
@@ -31,20 +44,24 @@ router.post(
         //   );
         // }
         // return true;
-      }),
+      })
+      .escape(),
     check(
       "password",
       "Please enter password atleast 6 characters long and only alphanumeric values allowed.",
     )
       .isLength({ min: 6 })
-      .isAlphanumeric(),
-    body("confirmPassword").custom((value, { req }) => {
-      if (value !== req.body.password) {
-        console.log("NOT matched");
-        throw new Error("Passwords should match");
-      }
-      return true;
-    }),
+      .isAlphanumeric()
+      .escape(),
+    body("confirmPassword")
+      .custom((value, { req }) => {
+        if (value !== req.body.password) {
+          console.log("NOT matched");
+          throw new Error("Passwords should match");
+        }
+        return true;
+      })
+      .escape(),
   ],
   authController.postSignup,
 );
