@@ -1,5 +1,6 @@
 const product = require("../models/product");
 const Product = require("../models/product");
+const { validationResult } = require("express-validator");
 
 exports.getAddProduct = (req, res, next) => {
   res.render("admin/add-or-edit-product", {
@@ -7,6 +8,13 @@ exports.getAddProduct = (req, res, next) => {
     activeLink: "/add-product",
     editing: false,
     isAuthenticated: req.session.isLoggedIn,
+    validationErrors: [],
+    enteredData: {
+      productName: "",
+      price: "",
+      imageUrl: "",
+      description: "",
+    },
   });
 };
 
@@ -29,6 +37,7 @@ exports.getEditProduct = (req, res, next) => {
         editing: isEditing,
         product: product,
         isAuthenticated: req.session.isLoggedIn,
+        validationErrors: [],
       });
     })
     .catch((error) => console.log(error));
@@ -40,6 +49,26 @@ exports.postEditProduct = (req, res, next) => {
   const updatedProductPrice = req.body.price;
   const updatedProductImageUrl = req.body.imageUrl;
   const updatedProductDescription = req.body.description;
+  const result = validationResult(req);
+  console.log("HERE", result.array());
+  if (!result.isEmpty()) {
+    console.log("EE", result.array());
+    return res.render("admin/add-or-edit-product", {
+      pageTitle: "Edit Products",
+      activeLink: "",
+      editing: true,
+      isAuthenticated: req.session.isLoggedIn,
+      validationErrors: result.array(),
+      errorMessage: result.array(),
+      product: {
+        productName: req.body.productName,
+        price: req.body.price,
+        imageUrl: req.body.imageUrl,
+        description: req.body.description,
+        _id: req.body.productId,
+      },
+    });
+  }
   Product.findById(productId)
     .then((product) => {
       if (product.userId.toString() !== req.session.user._id.toString()) {
@@ -64,6 +93,24 @@ exports.postAddProduct = (req, res, next) => {
   const imageUrl = req.body.imageUrl;
   const price = req.body.price;
   const description = req.body.description;
+  const result = validationResult(req);
+  if (!result.isEmpty()) {
+    console.log(result.array());
+    return res.render("admin/add-or-edit-product", {
+      pageTitle: "Add Products",
+      activeLink: "/add-product",
+      editing: false,
+      isAuthenticated: req.session.isLoggedIn,
+      validationErrors: result.array(),
+      errorMessage: result.array(),
+      product: {
+        productName: req.body.productName,
+        price: req.body.price,
+        imageUrl: req.body.imageUrl,
+        description: req.body.description,
+      },
+    });
+  }
   const product = new Product({
     productName: productName,
     price: price,

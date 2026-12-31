@@ -2,6 +2,7 @@ const path = require("path");
 const express = require("express");
 const isAuth = require("../middleware/is-auth");
 const csrfTokenAuth = require("../middleware/csrf");
+const { body } = require("express-validator");
 
 const adminController = require("../controllers/adminController.js");
 
@@ -20,6 +21,22 @@ router.post(
   "/add-product",
   csrfTokenAuth,
   isAuth,
+  [
+    body(
+      "productName",
+      "Product name should be atleast 3 characters long and alphanumeric.",
+    )
+      .trim()
+      .isString()
+      .isLength({ min: 3 }),
+    body("price").isNumeric().withMessage("Price should be numeric."),
+    body("imageUrl").isURL().withMessage("Please enter product image URL."),
+    body("description")
+      .isLength({ min: 10 })
+      .withMessage(
+        "Please enter atleast 10 characters in product description.",
+      ),
+  ],
   adminController.postAddProduct,
 );
 
@@ -28,6 +45,22 @@ router.post(
   "/edit-product",
   csrfTokenAuth,
   isAuth,
+  [
+    body(
+      "productName",
+      "Product name should be atleast 3 characters long and alphanumeric.",
+    )
+      .trim()
+      .isString()
+      .isLength({ min: 3 }),
+    body("price").isNumeric().withMessage("Price should be numeric."),
+    body("imageUrl").isURL().withMessage("Please enter product image URL."),
+    body("description")
+      .isLength({ min: 10 })
+      .withMessage(
+        "Please enter atleast 10 characters in product description.",
+      ),
+  ],
   adminController.postEditProduct,
 );
 

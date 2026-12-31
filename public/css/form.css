@@ -7,7 +7,8 @@
   width: 100%;
 }
 
-.form-control input.invalid {
+.form-control input.invalid,
+.form-control textarea.invalid {
   border: 1px solid red;
 }
 

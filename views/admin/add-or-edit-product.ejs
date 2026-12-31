@@ -6,23 +6,48 @@
   <body>
     <%- include('../includes/navigation.ejs')%>
     <main>
+      <% if(errorMessage && errorMessage.length > 0) {%>
+        <div class="user-message user-message--error">     
+          <% errorMessage.forEach(error => {%>
+            <p><%=error.msg ? error.msg: error %></p>
+          <% }) %>
+          </div>
+        <% } %>
       <form class="form-outer" action="/admin/<% if(editing) {%>edit-product<%} else {%>add-product<% }%>" method="post">
         <div class="form-control">
           <label for="pName">Product Name</label>
-          <input type="text" name="productName" id="pName" value="<% if(editing) {%><%=product.productName%><%}%>" />
+          <input 
+            type="text" 
+            name="productName" 
+            id="pName" 
+            class="<%=validationErrors.find(e => e.path === 'productName') ? 'invalid': ''%>"
+            value="<% if(editing || validationErrors.length > 0) {%><%=product.productName%><%}%>" />
         </div>
         <div class="form-control">
           <label for="imageUrl">Product Image</label>
-          <input type="text" name="imageUrl" id="imageUrl" value="<%if(editing) {%><%=product.imageUrl%><%}%>" />
+          <input 
+            type="text" 
+            name="imageUrl" 
+            id="imageUrl" 
+            class="<%=validationErrors.find(e => e.path === 'imageUrl') ? 'invalid': ''%>"
+            value="<%if(editing  || validationErrors.length > 0) {%><%=product.imageUrl%><%}%>" />
         </div>
         <div class="form-control">
           <label for="price">Product Price</label>
-          <input type="text" name="price" id="price" value="<% if(editing) {%><%=product.price%><%}%>" />
+          <input 
+            type="text" 
+            name="price" 
+            id="price" 
+            class="<%=validationErrors.find(e => e.path === 'price') ? 'invalid': ''%>"
+            value="<% if(editing  || validationErrors.length > 0) {%><%=product.price%><%}%>" />
         </div>
         <div class="form-control">
           <label for="description">Product Description</label>
-          <textarea name="description" id="description" rows="5"><% if(editing) {%><%=product.description%><%}%>
-          </textarea>
+          <textarea 
+            name="description" 
+            id="description"
+            class="<%=validationErrors.find(e => e.path === 'description') ? 'invalid': ''%>"
+            rows="5"><% if(editing  || validationErrors.length > 0) {%><%=product.description%><%}%></textarea>
         </div>
         <% if(editing) { %>
           <input type="hidden" name="productId" value="<%=product._id%>" />

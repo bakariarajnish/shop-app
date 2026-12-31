@@ -1,5 +1,4 @@
 const path = require("path");
-
 const shopController = require("../controllers/shopController");
 const csrfTokenAuth = require("../middleware/csrf");
 
